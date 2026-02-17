@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Master - Test Your Knowledge</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Start Screen -->
+        <div id="startScreen" class="screen active">
+            <div class="logo">🎯</div>
+            <h1>Quiz Master</h1>
+            <p class="subtitle">Test your knowledge across multiple topics!</p>
+            
+            <div class="category-selection">
+                <h2>Choose a Category</h2>
+                <div class="categories">
+                    <button class="category-btn" data-category="general">
+                        🌍 General Knowledge
+                    </button>
+                    <button class="category-btn" data-category="science">
+                        🔬 Science & Nature
+                    </button>
+                    <button class="category-btn" data-category="tech">
+                        💻 Technology
+                    </button>
+                    <button class="category-btn" data-category="history">
+                        📚 History
+                    </button>
+                </div>
+            </div>
+
+            <div class="difficulty-selection">
+                <h3>Select Difficulty</h3>
+                <div class="difficulty-buttons">
+                    <button class="difficulty-btn active" data-difficulty="easy">Easy</button>
+                    <button class="difficulty-btn" data-difficulty="medium">Medium</button>
+                    <button class="difficulty-btn" data-difficulty="hard">Hard</button>
+                </div>
+            </div>
+
+            <button id="startBtn" class="btn btn-primary btn-large">Start Quiz</button>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quizScreen" class="screen">
+            <div class="quiz-header">
+                <div class="progress-info">
+                    <span id="questionNumber">Question 1/10</span>
+                    <span id="score">Score: 0</span>
+                </div>
+                <div class="progress-bar">
+                    <div id="progressFill" class="progress-fill"></div>
+                </div>
+                <div class="timer-container">
+                    <span class="timer-label">Time:</span>
+                    <span id="timer" class="timer">30</span>
+                </div>
+            </div>
+
+            <div class="quiz-content">
+                <div id="categoryBadge" class="category-badge"></div>
+                <h2 id="question" class="question">Question text will appear here</h2>
+                <div id="answers" class="answers">
+                    <!-- Answer buttons will be generated here -->
+                </div>
+            </div>
+
+            <button id="nextBtn" class="btn btn-primary" style="display: none;">Next Question</button>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="resultsScreen" class="screen">
+            <div class="results-container">
+                <div id="resultEmoji" class="result-emoji">🎉</div>
+                <h1 id="resultTitle">Great Job!</h1>
+                <div class="score-display">
+                    <div class="final-score">
+                        <span id="finalScore">0</span>
+                        <span class="score-label">/ 10</span>
+                    </div>
+                    <div id="percentage" class="percentage">0%</div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">✓</div>
+                        <div class="stat-value" id="correctAnswers">0</div>
+                        <div class="stat-label">Correct</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">✗</div>
+                        <div class="stat-value" id="wrongAnswers">0</div>
+                        <div class="stat-label">Wrong</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">⏱️</div>
+                        <div class="stat-value" id="timeTaken">0s</div>
+                        <div class="stat-label">Time</div>
+                    </div>
+                </div>
+
+                <div id="performanceMessage" class="performance-message"></div>
+
+                <div class="result-buttons">
+                    <button id="playAgainBtn" class="btn btn-primary">Play Again</button>
+                    <button id="changeCategory" class="btn btn-secondary">Change Category</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="questions.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
